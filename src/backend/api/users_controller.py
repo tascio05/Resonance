@@ -28,6 +28,7 @@ router = APIRouter()
     response_model=schemas.UserResponse,
 )
 def register_user(user_in: schemas.UserCreate, db: Session = Depends(get_db)):
+    """Register a new user account with the default 'Listener' role."""
 
     existing_user = get_user_by_username(db, username=user_in.username)
     if existing_user:
@@ -40,6 +41,7 @@ def register_user(user_in: schemas.UserCreate, db: Session = Depends(get_db)):
 def login_user(
     form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)
 ):
+    """Authenticate a user and return a JWT access token."""
 
     existing_user = get_user_by_username(db, username=form_data.username)
     if not existing_user or not pwd_context.verify(
@@ -64,6 +66,8 @@ def role_user(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Change the role of the current user (self-assignment to Admin is forbidden)."""
+
     if new_role.role == UserRole.Admin:
         raise HTTPException(status_code=403, detail="Cannot self assign Admin role")
 
@@ -76,6 +80,7 @@ def delete_user(
     admin_user: User = Depends(required_role(UserRole.Admin)),
     db: Session = Depends(get_db),
 ):
+    """Soft delete a user by ID (Admin role is required)"""
     user_to_delete = get_user_by_id(db, user_id)
 
     if not user_to_delete:
@@ -90,4 +95,5 @@ def read_favourite_songs(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Retrieve a paginated list of the authenticated user's favourite songs."""
     return get_favourite_songs(db, current_user.id, skip=skip, limit=limit)

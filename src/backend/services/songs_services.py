@@ -15,6 +15,17 @@ def create_song(
     audio_file: UploadFile,
     user_id: int,
 ) -> Song | None:
+    """Create a new song.
+
+    Args:
+        db: Active SQLalchemy database session.
+        song_in: Validated song metadata schema.
+        audio_file: Uploaded audio file stream.
+        user_id: ID of the authenticated musician.
+
+    Returns:
+        The newly created Song instance, or None if the file is not a valid audio file.
+    """
     os.makedirs("uploads/songs", exist_ok=True)
 
     _, ext = os.path.splitext(audio_file.filename)

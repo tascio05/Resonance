@@ -25,7 +25,7 @@ def update_user_role(db: Session, user: User, new_role: UserRole) -> User:
     return user
 
 
-def get_user_by_id(db: Session, user_id: int) -> User:
+def get_user_by_id(db: Session, user_id: int) -> User | None:
     user = db.query(User).filter(User.id == user_id).first()
     return user
 

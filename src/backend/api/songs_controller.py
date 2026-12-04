@@ -30,6 +30,7 @@ def add_song(
     current_user: User = Depends(required_role(UserRole.Musician)),
     db: Session = Depends(get_db),
 ):
+    """Upload a new audio track and extract its metadata (Musician role is required)."""
 
     song_in = schemas.SongCreate(title=title, cover_url=cover_url, is_public=is_public)
 
@@ -46,6 +47,8 @@ def read_public_songs(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Retrieve a paginated list of public songs."""
+
     return get_public_songs(db, skip=skip, limit=limit)
 
 
@@ -55,6 +58,8 @@ def read_song_by_id(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Read a specific song selected by its ID if it is public or owned by the current user."""
+
     song = get_song_by_id(db, song_id)
     if not song or (not song.is_public and song.user_id != current_user.id):
         raise HTTPException(status_code=404, detail="Song not found")
@@ -67,6 +72,8 @@ def delete_song_by_id(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Soft delete a specific song selected by its ID (allowed only for the owner or an Admin)."""
+
     song = get_song_by_id(db, song_id)
     if not song:
         raise HTTPException(status_code=404, detail="Song not found")
@@ -86,6 +93,8 @@ def add_song_to_favourites(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Add a public song to the authenticated user's favourites."""
+
     song = get_song_by_id(db, song_id)
     if not song or not song.is_public:
         raise HTTPException(status_code=404, detail="Song not found")
@@ -105,6 +114,8 @@ def remove_song_to_favourites(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
+    """Remove a public song from the authenticated user's favourites."""
+
     song = get_song_by_id(db, song_id)
     if not song or not song.is_public:
         raise HTTPException(status_code=404, detail="Song not found")
