@@ -109,7 +109,7 @@ def add_song_to_favourites(
 
 
 @router.delete("/{song_id}/favourites")
-def remove_song_to_favourites(
+def remove_song_from_favourites(
     song_id: int,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
