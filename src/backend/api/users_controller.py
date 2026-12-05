@@ -66,7 +66,7 @@ def role_user(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Change the role of the current user (self-assignment to Admin is forbidden)."""
+    """Change the role of the current user (Musician, Listener and Admin. Self-assignment to Admin is forbidden)."""
 
     if new_role.role == UserRole.Admin:
         raise HTTPException(status_code=403, detail="Cannot self assign Admin role")
