@@ -94,11 +94,8 @@ RESTful backend API for a music catalog and social platform built with **Python*
     docker compose up --build
     ```
 
-Once running, the API is available at `http://localhost:8000` and the interactive Swagger UI documentation can be accessed at:
-
-- Swagger UI: `http://localhost:8000/docs`
-
-- ReDoc: `http://localhost:8000/redoc`
+Once running, the API base URL is `http://localhost:8000` and the interactive Swagger UI documentation can be accessed at:
+- **Swagger UI:** `http://localhost:8000/docs`
 
 > **Default Admin Account**:
 On startup, the database seeder automatically creates an initial `Admin` user using the credentials defined in your .env file (`ADMIN_USERNAME` and `ADMIN_PASSWORD`).
