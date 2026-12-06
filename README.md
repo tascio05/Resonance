@@ -75,7 +75,7 @@ RESTful backend API for a music catalog and social platform built with **Python*
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/tascio05/resonance.git](https://github.com/tascio05/resonance.git)
+   git clone https://github.com/tascio05/resonance.git
    cd resonance
    ```
 
