@@ -48,7 +48,7 @@ class SongResponse(BaseModel):
 class FavouriteResponse(BaseModel):
     user_id: int
     song_id: int
-    created_at: datetime
+    added_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
 
