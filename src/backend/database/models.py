@@ -45,7 +45,7 @@ class Favourite(Base):
     __tablename__ = "favourites"
     user_id = Column(Integer, ForeignKey("users.id"), primary_key=True, index=True)
     song_id = Column(Integer, ForeignKey("songs.id"), primary_key=True, index=True)
-    created_at = Column(TIMESTAMP, server_default=func.now())
+    added_at = Column(TIMESTAMP, server_default=func.now())
 
     user = relationship("User", back_populates="favourites")
     song = relationship("Song", back_populates="favourited_by")
